@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="theme-color" content="#0f172a" />
+<title>CalorieBro — Log meal</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>CalorieBro</h1>
+  <a href="/dashboard.html" class="link">Today →</a>
+</header>
+
+<main class="container">
+  <section class="card">
+    <label class="label">Photo <span class="muted">(optional, visual diary)</span></label>
+    <div class="photo-row">
+      <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
+      <button class="btn ghost" id="pickPhoto">📷 Take / Choose</button>
+      <button class="btn ghost hidden" id="clearPhoto">Remove</button>
+    </div>
+    <img id="preview" class="preview hidden" alt="" />
+  </section>
+
+  <section class="card">
+    <label class="label" for="text">What did you eat?</label>
+    <textarea id="text" rows="4" placeholder="2 roti, 1 katori dal, 1 tsp ghee, 1 cup rice"></textarea>
+    <p class="hint">Comma or newline separated. Qty + unit + food. E.g. <code>2 roti</code>, <code>1 katori dal</code>, <code>1 banana</code></p>
+  </section>
+
+  <section class="card">
+    <label class="label">Meal</label>
+    <div class="meal-types">
+      <button class="chip" data-meal="breakfast">🌅 Breakfast</button>
+      <button class="chip" data-meal="lunch">🍛 Lunch</button>
+      <button class="chip" data-meal="snack">☕ Snack</button>
+      <button class="chip" data-meal="dinner">🌙 Dinner</button>
+    </div>
+  </section>
+
+  <button class="btn primary big" id="logBtn">Log meal</button>
+
+  <div id="result" class="result hidden"></div>
+
+  <!-- Unknown food modal -->
+  <div id="unknownModal" class="modal hidden">
+    <div class="modal-body">
+      <h2>New food 🥘</h2>
+      <p id="unknownName" class="muted"></p>
+      <p>Tell me its macros once. I'll remember forever.</p>
+      <div class="grid2">
+        <label>Unit<input id="nfUnit" type="text" placeholder="katori / piece / cup" /></label>
+        <label>Per qty<input id="nfQty" type="number" value="1" step="0.5" /></label>
+        <label>Kcal<input id="nfKcal" type="number" /></label>
+        <label>Protein (g)<input id="nfP" type="number" value="0" /></label>
+        <label>Carbs (g)<input id="nfC" type="number" value="0" /></label>
+        <label>Fat (g)<input id="nfF" type="number" value="0" /></label>
+        <label>Fiber (g)<input id="nfFiber" type="number" value="0" /></label>
+      </div>
+      <div class="row">
+        <button class="btn" id="saveFoodBtn">Save food</button>
+        <button class="btn ghost" id="cancelFoodBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
