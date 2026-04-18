@@ -82,15 +82,10 @@ export default async (req) => {
       .single();
     if (mealErr) throw mealErr;
 
-    // 8. Bump times_used on each food (helps "frequent foods" UI later)
+    // 8. Bump times_used on each food (helps "frequent foods" UI later) — fire and forget
     const ids = matched.map(m => m.food_id).filter(Boolean);
     if (ids.length) {
-      await supabase.rpc('increment_food_usage', { food_ids: ids }).catch(() => {
-        // fallback: no RPC, do it inline
-        for (const id of ids) {
-          supabase.from('foods').update({ times_used: supabase.raw('times_used + 1') }).eq('id', id);
-        }
-      });
+      supabase.rpc('increment_food_usage', { food_ids: ids }).catch(() => {});
     }
 
     return json({ status: 'ok', meal, totals });
